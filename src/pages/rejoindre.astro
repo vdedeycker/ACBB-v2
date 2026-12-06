@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
   affiliationSeason,
+  firstAffiliationFees,
+  firstAffiliationSeason,
   reaffiliationFees,
 } from "../data/affiliation";
 import { sitePath } from "../utils/sitePath";
@@ -118,8 +120,7 @@ const resignationDocuments = [
             <h3>Transmettre son dossier</h3>
             <p>
               Complétez les documents nécessaires puis transmettez-les au
-              secrétariat du club selon la procédure d'affiliation confirmée
-              pour votre demande.
+              secrétariat du club lors des entraînements du {firstAffiliationSeason.submissionDays}.
             </p>
           </div>
         </li>
@@ -129,9 +130,29 @@ const resignationDocuments = [
           <div>
             <h3>Payer sa cotisation</h3>
             <p>
-              Acquittez le montant d'affiliation applicable, une fois confirmé
-              par le club. Conservez la preuve de paiement.
+              Réglez le montant applicable sur le compte
+              {firstAffiliationSeason.accountHolder}.
             </p>
+            <p class="reaffiliation-iban">{firstAffiliationSeason.iban}</p>
+            <ul class="reaffiliation-fees" aria-label="Tarifs de première affiliation">
+              {firstAffiliationFees.map((item) => (
+                <li>
+                  <span>{item.athlete}</span>
+                  <strong>{item.fee}</strong>
+                </li>
+              ))}
+            </ul>
+            <p class="text-sm text-acbb-ink/75">
+              Tarif régressif pour plusieurs athlètes domiciliés à la même adresse.
+            </p>
+            <dl class="reaffiliation-details mt-5">
+              <div>
+                <dt>Communication bancaire</dt>
+                <dd>{firstAffiliationSeason.communication}</dd>
+              </div>
+            </dl>
+            <p class="mt-5">{firstAffiliationSeason.welcomeTshirt}</p>
+            <p>{firstAffiliationSeason.windbreaker}</p>
           </div>
         </li>
 
@@ -140,9 +161,7 @@ const resignationDocuments = [
           <div>
             <h3>Finaliser son affiliation</h3>
             <p>
-              Une confirmation d'affiliation peut être envoyée par la plateforme
-              informatique LBFA, Twizzit, après validation du dossier et du
-              paiement selon la procédure communiquée par le club.
+              {firstAffiliationSeason.lbfaValidation}
             </p>
           </div>
         </li>

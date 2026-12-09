@@ -4,7 +4,6 @@ import {
   affiliationSeason,
   firstAffiliationFees,
   firstAffiliationSeason,
-  reaffiliationFees,
 } from "../data/affiliation";
 import { sitePath } from "../utils/sitePath";
 
@@ -51,9 +50,6 @@ const resignationDocuments = [
         </a>
         <a class="future-action" href="#premiere-affiliation">
           Première affiliation
-        </a>
-        <a class="future-action" href="#reaffiliation">
-          Ré-affiliation 2026-2027
         </a>
       </div>
     </div>
@@ -169,66 +165,6 @@ const resignationDocuments = [
     </div>
   </section>
 
-  <section class="section-space" id="reaffiliation" aria-labelledby="renewal-heading">
-    <div class="site-container">
-      <p class="mb-3 font-bold text-acbb-red-hover">Athlètes déjà affiliés</p>
-      <h2 id="renewal-heading">Ré-affiliation 2026-2027</h2>
-      <p class="mt-5 max-w-2xl">{affiliationSeason.period}</p>
-
-      <div class="reaffiliation-grid">
-        <section class="reaffiliation-panel" aria-labelledby="payment-heading">
-          <h3 id="payment-heading">Paiement</h3>
-          <p>
-            <strong>À régler avant le {affiliationSeason.reaffiliationDeadline}</strong>
-            sur le compte {affiliationSeason.accountHolder}.
-          </p>
-          <p class="reaffiliation-iban">{affiliationSeason.iban}</p>
-
-          <ul class="reaffiliation-fees" aria-label="Tarifs de ré-affiliation">
-            {reaffiliationFees.map((item) => (
-              <li>
-                <span>{item.athlete}</span>
-                <strong>{item.fee}</strong>
-              </li>
-            ))}
-          </ul>
-          <p class="text-sm text-acbb-ink/75">
-            Tarif régressif pour plusieurs athlètes domiciliés à la même adresse.
-          </p>
-        </section>
-
-        <section class="reaffiliation-panel" aria-labelledby="communication-heading">
-          <h3 id="communication-heading">Communication et dossard</h3>
-          <dl class="reaffiliation-details">
-            <div>
-              <dt>Communication bancaire</dt>
-              <dd>{affiliationSeason.communication}</dd>
-            </div>
-            <div>
-              <dt>Avec demande de dossard</dt>
-              <dd>{affiliationSeason.bibCommunication}</dd>
-            </div>
-            <div>
-              <dt>Confirmation LBFA</dt>
-              <dd>
-                Votre ré-affiliation est validée par l'e-mail de confirmation
-                envoyé depuis la plateforme LBFA Twizzit après paiement.
-              </dd>
-            </div>
-          </dl>
-        </section>
-      </div>
-
-      <a
-        class="button button--primary mt-6"
-        href={sitePath("/documents/affiliation/lettre-reaffiliation-2026-2027.pdf")}
-        download
-      >
-        Télécharger la lettre de ré-affiliation 2026-2027
-      </a>
-    </div>
-  </section>
-
   <section class="section-space bg-acbb-white" aria-labelledby="documents-heading">
     <div class="site-container">
       <p class="mb-3 font-bold text-acbb-red-hover">Documents utiles</p>
@@ -249,6 +185,14 @@ const resignationDocuments = [
                 {document.label}
               </a>
             ))}
+            <a
+              class="button button--primary"
+              href={sitePath("/documents/affiliation/lettre-nouvelle-affiliation-2026-2027.pdf")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Voir la lettre d'affiliation 2026-2027
+            </a>
           </div>
         </section>
 
@@ -267,6 +211,21 @@ const resignationDocuments = [
               </a>
             ))}
           </div>
+        </section>
+
+        <section aria-labelledby="reaffiliation-document-heading">
+          <h3 id="reaffiliation-document-heading">Athlètes déjà affiliés</h3>
+          <p>
+            Pour une demande de dossard, utilisez la communication bancaire
+            suivante : {affiliationSeason.bibCommunication}.
+          </p>
+          <a
+            class="button mt-5"
+            href={sitePath("/documents/affiliation/lettre-reaffiliation-2026-2027.pdf")}
+            download
+          >
+            Télécharger la lettre de ré-affiliation 2026-2027
+          </a>
         </section>
       </div>
     </div>

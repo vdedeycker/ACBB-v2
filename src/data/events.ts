@@ -61,7 +61,7 @@ export const events: AcbbEvent[] = [
     },
     description:
       "Un moment convivial autour d'un souper partagé pour retrouver les membres, familles et amis de l'ACBB.",
-    poster: null,
+    poster: "/images/events/souper-acbb-2027.png",
     menu: [
       { name: "Apéritif de bienvenue" },
       {

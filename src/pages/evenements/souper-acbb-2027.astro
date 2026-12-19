@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { events } from "../../data/events";
+import { sitePath } from "../../utils/sitePath";
 
 const event = events.find((item) => item.slug === "souper-acbb-2027");
 
@@ -35,13 +36,13 @@ const registrationDeadline = event.registrationDeadline
 >
   <article>
     <section class="event-detail-hero bg-acbb-beige" aria-labelledby="event-title">
-      <div class="site-container py-10 md:py-12">
+      <div class="site-container">
         <p class="mb-4 text-sm font-bold uppercase tracking-[0.12em] text-acbb-red-hover">
           Événement ACBB
         </p>
         <h1 id="event-title">{event.title}</h1>
 
-        <dl class="event-detail-facts mt-6 md:mt-8">
+        <dl class="event-detail-facts mt-4 md:mt-5">
           <div>
             <dt>Date</dt>
             <dd><time datetime={event.date}>{formattedDate}</time></dd>
@@ -63,7 +64,7 @@ const registrationDeadline = event.registrationDeadline
         </dl>
         {event.registrationUrl && (
           <a
-            class="button button--primary event-registration-button mt-6"
+            class="button button--primary event-registration-button mt-5"
             href={event.registrationUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -84,10 +85,10 @@ const registrationDeadline = event.registrationDeadline
 
         {event.poster ? (
           <img
-            src={event.poster}
+            src={sitePath(event.poster)}
             alt={`Affiche de ${event.title}`}
-            width="1200"
-            height="1600"
+            width="1080"
+            height="1350"
             loading="lazy"
             decoding="async"
             class="event-detail-poster"

@@ -3,15 +3,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CompetitionCard from "../components/CompetitionCard.astro";
 import EventCard from "../components/EventCard.astro";
 import { sortedCompetitions } from "../data/competitions";
-import { sortedEvents } from "../data/events";
+import { getEventStatus, sortedEvents } from "../data/events";
 import { sitePath } from "../utils/sitePath";
 
 const upcomingCompetitionPreview = sortedCompetitions
   .filter((competition) => new Date(`${competition.date}T12:00:00`) >= new Date())
   .slice(0, 3);
 const upcomingEventPreview = sortedEvents
-  .filter((event) => new Date(`${event.date}T12:00:00`) >= new Date())
+  .filter((event) => getEventStatus(event) !== "passe")
   .slice(0, 1);
+const featuredEvent = upcomingEventPreview[0];
 ---
 
 <BaseLayout
@@ -72,6 +73,24 @@ const upcomingEventPreview = sortedEvents
       </a>
     </div>
   </section>
+
+  {featuredEvent && (
+    <section class="section-space" aria-labelledby="events-heading">
+      <div class="site-container">
+        <p class="mb-3 font-bold text-acbb-red-hover">Événements ACBB</p>
+        <h2 id="events-heading">Des rendez-vous qui font vivre le club</h2>
+        <p class="mt-5 max-w-xl">
+          Retrouvez les prochains moments organisés par l'ACBB.
+        </p>
+        <div class="homepage-event-preview mt-6">
+          <EventCard event={featuredEvent} homepagePreview />
+        </div>
+        <a class="button button--primary mt-8" href={sitePath("/evenements/")}>
+          Voir les événements ACBB
+        </a>
+      </div>
+    </section>
+  )}
 
   <section class="section-space bg-acbb-white" aria-labelledby="training-heading">
     <div class="site-container grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
@@ -160,34 +179,4 @@ const upcomingEventPreview = sortedEvents
     </div>
   </section>
 
-  <section class="section-space" aria-labelledby="events-heading">
-    <div class="site-container grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-      <img
-        src={sitePath("/images/events/acbb-event-athletes.webp")}
-        alt="Athlètes vêtus aux couleurs de l'ACBB lors d'un événement"
-        width="720"
-        height="480"
-        loading="lazy"
-        decoding="async"
-        class="homepage-image aspect-[3/2] w-full object-cover"
-      />
-      <div>
-        <p class="mb-3 font-bold text-acbb-red-hover">Événements ACBB</p>
-        <h2 id="events-heading">Des rendez-vous qui font vivre le club</h2>
-        <p class="mt-5 max-w-xl">
-          Retrouvez les prochains moments organisés par l'ACBB.
-        </p>
-        {upcomingEventPreview.length > 0 && (
-          <div class="homepage-event-preview mt-6">
-            {upcomingEventPreview.map((event) => (
-              <EventCard event={event} homepagePreview />
-            ))}
-          </div>
-        )}
-        <a class="button button--primary mt-8" href={sitePath("/evenements/")}>
-          Voir les événements ACBB
-        </a>
-      </div>
-    </div>
-  </section>
 </BaseLayout>

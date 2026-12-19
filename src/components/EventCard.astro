@@ -10,6 +10,22 @@ interface Props {
 
 const { event, homepagePreview = false } = Astro.props;
 
+const poster = event.poster
+  ? {
+      src: event.poster,
+      alt: `Affiche de ${event.title}`,
+      width: 1080,
+      height: 1350,
+    }
+  : homepagePreview
+    ? {
+        src: "/images/events/acbb-event-athletes.webp",
+        alt: "Athlètes vêtus aux couleurs de l'ACBB lors d'un événement",
+        width: 720,
+        height: 480,
+      }
+    : null;
+
 const date = new Date(`${event.date}T12:00:00`);
 const formattedDateValue = new Intl.DateTimeFormat("fr-BE", {
   weekday: "long",
@@ -30,7 +46,13 @@ const statusLabel =
       : "À venir";
 ---
 
-<article class:list={["event-card", homepagePreview && "event-card--homepage"]}>
+<article
+  class:list={[
+    "event-card",
+    homepagePreview && "event-card--homepage",
+    poster && "event-card--with-poster",
+  ]}
+>
   <div class="event-card-date">
     <time datetime={event.date}>{formattedDate}</time>
   </div>
@@ -45,4 +67,15 @@ const statusLabel =
       Voir l'événement
     </a>
   </div>
+  {poster && (
+    <img
+      class="event-card-poster"
+      src={sitePath(poster.src)}
+      alt={poster.alt}
+      width={poster.width}
+      height={poster.height}
+      loading="lazy"
+      decoding="async"
+    />
+  )}
 </article>
